@@ -5,10 +5,10 @@ import os
 app = Flask(__name__, static_folder='static')
 
 db = mysql.connector.connect(
-    host="localhost",
-    user="root",
-    password="Harsha@108",
-    database="login_project"
+    host=os.environ.get('DB_HOST', 'localhost'),
+    user=os.environ.get('DB_USER', 'root'),
+    password=os.environ.get('DB_PASSWORD', 'Harsha@108'),
+    database=os.environ.get('DB_NAME', 'login_project')
 )
 
 cursor = db.cursor()
